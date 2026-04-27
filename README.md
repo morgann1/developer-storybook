@@ -1,10 +1,10 @@
 # developer-storybook
 
-A Roblox Studio plugin for browsing and rendering Foundation component stories, modeled on Roblox's internal Developer Storybook plugin.
+A Roblox Studio plugin for browsing and rendering [Foundation](https://create.roblox.com/store/asset/115449346/Foundation-Component-Library) component stories, modeled on Roblox's internal Developer Storybook plugin.
 
 ## Overview
 
-Developer Storybook discovers `.story` ModuleScripts in the open place and renders them in a dock widget alongside their controls, settings, theme, and platform options. It mirrors the layout and behavior of the Developer Storybook plugin shipped inside `roblox-client-tracker/BuiltInPlugins/DeveloperStorybook`, but is rebuilt on top of public packages — [`React`](https://github.com/jsdotlua/react-lua), [`ReactRoblox`](https://github.com/jsdotlua/react-lua), [`Foundation`](https://create.roblox.com/store/asset/115449346/Foundation-Component-Library), and [`Charm`](https://github.com/littensy/charm) — so it can be installed into any project.
+A storybook plugin that finds `.story` ModuleScripts in the open place and renders them inside a dock widget. Built on [`React`](https://github.com/jsdotlua/react-lua), [`Foundation`](https://create.roblox.com/store/asset/115449346/Foundation-Component-Library), and [`Charm`](https://github.com/littensy/charm) so it installs into any project — no internal Roblox packages required.
 
 ## Motivation
 
@@ -65,19 +65,15 @@ The current control values are forwarded to the rendered story via `props.contro
 
 ### Settings, theme, and platform
 
-The top bar exposes a Theme dropdown, Platform dropdown, Reduced Motion toggle, Preferred Transparency slider, and Scale slider. All of these are written to `props.theme`, `props.platform`, and `props.settings` on the rendered story so adaptive components can react to them.
+The top bar exposes a Theme dropdown, Platform dropdown, Reduced Motion toggle, Preferred Transparency slider, and Scale slider. Each is forwarded onto `props.theme`, `props.platform`, and `props.settings` so adaptive components can react.
 
 ## Installation
 
-Build locally until a release is cut:
+There's no release yet. Build locally:
 
 ```bash
-lute run install   # fetch wally + sourcemap
-lute run build     # produces DeveloperStorybook.rbxm
+lute run install
+lute run build
 ```
 
-Drop the resulting `DeveloperStorybook.rbxm` into `%LocalAppData%/Roblox/Plugins/` (Windows) or `~/Documents/Roblox/Plugins/` (macOS). Studio picks it up on next launch.
-
-## Acknowledgements
-
-The behavior, layout, and story API are directly modeled on Roblox's internal Developer Storybook plugin shipped inside [`roblox-client-tracker`](https://github.com/MaximumADHD/Roblox-Client-Tracker/tree/roblox/BuiltInPlugins/DeveloperStorybook). Foundation tokens and components are courtesy of [Roblox/Foundation](https://create.roblox.com/store/asset/115449346/Foundation-Component-Library).
+That produces `DeveloperStorybook.rbxm`. Drop it into `%LocalAppData%/Roblox/Plugins/` (Windows) or `~/Documents/Roblox/Plugins/` (macOS) and reload Studio.

@@ -1,0 +1,16 @@
+[package]
+name = "morgann1/developer-storybook"
+version = "0.2.0"
+registry = "https://github.com/UpliftGames/wally-index"
+realm = "shared"
+private = true
+
+[dependencies]
+React = "jsdotlua/react@17.2.1"
+ReactRoblox = "jsdotlua/react-roblox@17.2.1"
+Charm = "littensy/charm@0.10.0"
+SharedToolbar = "morgann1/shared-toolbar@0.3.2"
+Interposer = "morgann1/interposer@0.1.1"
+Leader = "morgann1/leader@0.1.1"
+DoCleanup = "morgann1/do-cleanup@0.1.0"
+ReactCharm = "littensy/react-charm@0.3.0"
